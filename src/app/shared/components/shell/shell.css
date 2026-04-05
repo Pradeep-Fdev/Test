@@ -1,0 +1,31 @@
+.shell-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.shell-main {
+  flex: 1;
+  margin-left: 80px;
+  min-width: 0;
+}
+
+.shell-content {
+  margin-top: 60px;
+}
+
+/* Overlay backdrop for mobile sidebar */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+  .shell-main {
+    margin-left: 0;
+  }
+}

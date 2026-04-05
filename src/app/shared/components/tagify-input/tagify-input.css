@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+:host .tagify {
+  --tag-bg: #e8f0fe;
+  --tag-hover: #d0e1fd;
+  --tag-text-color: #3367d6;
+  --tag-remove-btn-color: #3367d6;
+  --tag-border-radius: 6px;
+  --input-color: #212529;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  min-height: 38px;
+  background: #fff;
+  padding: 2px 6px;
+  font-size: 0.8125rem;
+}
+
+:host .tagify:focus-within {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  outline: none;
+}
+
+:host .tagify__tag > div {
+  padding: 2px 6px;
+}

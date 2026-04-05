@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+:host .ql-container {
+  font-family: inherit;
+  font-size: 0.8125rem; /* match .font-10px ~ 13px used across the app */
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+:host .ql-toolbar {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  background: #f8f9fa;
+}
+
+:host .ql-editor {
+  min-height: 80px;
+}
+
+:host .ql-container.ql-snow,
+:host .ql-toolbar.ql-snow {
+  border-color: #dee2e6;
+}

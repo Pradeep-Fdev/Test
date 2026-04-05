@@ -1,0 +1,19 @@
+.error-msg {
+  height: 18px;
+  overflow: hidden;
+}
+
+.error-msg span {
+  display: block;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  line-height: 18px;
+}
+
+.error-msg span.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,183 @@
+<div class="px-4 py-3 border-top border-bottom">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="font-14px fw-500">User Management</div>
+    <button class="btn btn-sm btn-primary add-btn font-11px" (click)="showForm = !showForm">
+      @if (!showForm) {
+        <i class="bi bi-plus fw-bold"></i>
+      }
+      {{ showForm ? 'Back to List' : 'Add User' }}
+    </button>
+  </div>
+</div>
+
+<!-- LIST VIEW -->
+@if (!showForm) {
+  <div class="container-fluid px-4">
+    <div class="row mt-3 gx-3 gy-2">
+      <div class="col-6 col-md-4">
+        <div class="card text-center card-bg border-0">
+          <div class="card-body p-2">
+            <p class="mb-1 font-10px text-dark fw-light">Total Users</p>
+            <p class="fw-bold font-16px mb-1">{{ totalUsers }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card text-center card-bg border-0">
+          <div class="card-body p-2">
+            <p class="mb-1 font-10px text-dark fw-light">Departments</p>
+            <p class="fw-bold font-16px mb-1">{{ uniqueDepartments }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card text-center card-bg border-0">
+          <div class="card-body p-2">
+            <p class="mb-1 font-10px text-dark fw-light">Unique Skills</p>
+            <p class="fw-bold font-16px mb-1">{{ uniqueSkills }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-3 b-radius-10px">
+      <div class="card-body p-0">
+        <div class="table-responsive b-radius-10px">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light font-10px">
+              <tr>
+                <th class="top-left-radius table-headers-color">Username</th>
+                <th class="table-headers-color">Department</th>
+                <th class="table-headers-color">Skill</th>
+                <th class="table-headers-color">Date of Joining</th>
+                <th class="table-headers-color">Email</th>
+                <th class="top-right-radius table-headers-color">Gender</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (users.length === 0) {
+                <tr>
+                  <td colspan="6" class="text-center font-10px text-muted py-3">
+                    No users yet. Click "Add User" to get started.
+                  </td>
+                </tr>
+              }
+              @for (u of users; track u.email) {
+                <tr>
+                  <td>{{ u.username }}</td>
+                  <td>{{ u.department }}</td>
+                  <td>{{ u.skills.join(', ') }}</td>
+                  <td>{{ u.dateOfJoining }}</td>
+                  <td>{{ u.email }}</td>
+                  <td>{{ u.gender }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- FORM VIEW -->
+@if (showForm) {
+  <div class="container-fluid px-4 mt-3">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="card-title font-12px">User Details</h6>
+            <form class="font-10px">
+              <div class="row mb-2">
+                <div class="col-md-6">
+                  <label for="username" class="form-label label-color mb-0">Username</label>
+                  <span style="color: #e24b4a">*</span>
+                  <input
+                    type="text"
+                    id="username"
+                    class="form-control input-box"
+                    name="username"
+                    [(ngModel)]="user.username"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label label-color mb-0">Email</label>
+                  <span style="color: #e24b4a">*</span>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control input-box"
+                    name="email"
+                    [(ngModel)]="user.email"
+                  />
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-6">
+                  <label for="department" class="form-label label-color mb-0">Department</label>
+                  <span style="color: #e24b4a">*</span>
+                  <input
+                    type="text"
+                    id="department"
+                    class="form-control input-box"
+                    name="department"
+                    [(ngModel)]="user.department"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="skill" class="form-label label-color mb-0">Skills</label>
+                  <app-tagify-input
+                    name="skills"
+                    [(ngModel)]="user.skills"
+                    placeholder="Add a skill and press Enter…"
+                  ></app-tagify-input>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-6">
+                  <label for="dateOfJoining" class="form-label label-color mb-0"
+                    >Date of Joining</label
+                  >
+                  <span style="color: #e24b4a">*</span>
+                  <input
+                    type="date"
+                    id="dateOfJoining"
+                    class="form-control input-box"
+                    name="dateOfJoining"
+                    [(ngModel)]="user.dateOfJoining"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="gender" class="form-label label-color mb-0">Gender</label>
+                  <span style="color: #e24b4a">*</span>
+                  <select
+                    id="gender"
+                    class="form-select input-box"
+                    name="gender"
+                    [(ngModel)]="user.gender"
+                  >
+                    <option value="" disabled>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4 gap-2">
+          <button type="button" class="btn btn-sm reset-btn font-10px" (click)="clear()">
+            Clear
+          </button>
+          <button type="button" class="btn btn-sm save-btn font-10px" (click)="saveUser()">
+            Save User
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,8 @@
+.file-drop-zone {
+  cursor: pointer;
+  border-style: dashed !important;
+}
+
+.file-drop-zone:hover {
+  background-color: #f8f9fa;
+}

@@ -1,0 +1,86 @@
+<aside
+  class="sidebar d-flex flex-column flex-shrink-0 bg-dark text-white vh-100"
+  [class.mobile-open]="mobileOpen"
+>
+  <!-- Mobile close button -->
+  <button
+    class="btn btn-sm btn-link text-white-50 d-md-none align-self-end me-2 mt-2 p-0"
+    (click)="closeRequest.emit()"
+    aria-label="Close menu"
+  >
+    <i class="bi bi-x-lg"></i>
+  </button>
+
+  <a routerLink="/dashboard" class="text-center mt-2 text-white text-decoration-none">
+    <span class="fs-4 fw-semibold">Twix</span>
+  </a>
+  <!-- <hr class="mt-2 mb-0" /> -->
+  <ul class="nav nav-pills flex-column mb-auto">
+    <li class="nav-item">
+      <a
+        routerLink="/twix/projects"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="Projects"
+      >
+        <i class="bi bi-stack"></i>
+        <span class="menu-text">Projects</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        routerLink="/twix/efforts"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="Efforts estimation"
+      >
+        <i class="bi bi-calculator"></i>
+        <span class="menu-text">Efforts estimation</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        routerLink="/twix/users"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="User Management"
+      >
+        <i class="bi bi-people"></i>
+        <span class="menu-text">Users</span>
+      </a>
+    </li>
+    <!-- <li class="nav-item">
+      <a
+        routerLink="/twix/daily-consumption"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="Daily Consumption"
+      >
+        <i class="bi bi-bar-chart-line"></i>
+        <span class="menu-text">Consumption</span>
+      </a>
+    </li> -->
+    <!-- <li class="nav-item">
+      <a
+        routerLink="/settings"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="Settings"
+      >
+        <i class="bi bi-gear fs-4"></i>
+        <span class="menu-text">Settings</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex flex-column align-items-center"
+        title="Admin"
+      >
+        <i class="bi bi-shield-lock fs-4"></i>
+        <span class="menu-text">Admin</span>
+      </a>
+    </li> -->
+  </ul>
+</aside>

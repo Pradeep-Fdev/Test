@@ -1,0 +1,16 @@
+.drop-zone {
+  cursor: pointer;
+  border-style: dashed !important;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-zone:hover {
+  background-color: #f8f9fa;
+}
+
+.drop-zone label {
+  cursor: pointer;
+}

@@ -1,0 +1,162 @@
+<!-- Page header -->
+<div class="px-4 py-3 border-top border-bottom">
+  <div class="font-14px fw-500">Profile</div>
+</div>
+
+<div class="container-fluid px-4 py-4">
+  <div class="row gx-4 gy-3">
+    <!-- Profile Info Card -->
+    <div class="col-md-6">
+      <div class="card border-0 b-radius-10px shadow-sm">
+        <div class="card-body p-0">
+          <div class="px-4 py-3 border-bottom d-flex align-items-center gap-2">
+            <i class="bi bi-person label-color"></i>
+            <span class="font-12px fw-500 label-color">Personal Information</span>
+          </div>
+          <div class="p-4">
+            <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="fullName" class="form-label font-10px label-color">Full Name</label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    class="form-control input-box"
+                    placeholder="Enter full name"
+                    [(ngModel)]="fullName"
+                    name="fullName"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="profileEmail" class="form-label font-10px label-color">Email</label>
+                  <input
+                    id="profileEmail"
+                    type="email"
+                    class="form-control input-box"
+                    placeholder="Enter email address"
+                    [(ngModel)]="email"
+                    name="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              @if (profileSaved) {
+                <div
+                  class="mt-3 p-2 b-radius-10px font-10px text-success"
+                  style="background: #e1f5ee"
+                >
+                  <i class="bi bi-check-circle me-1"></i> Profile updated successfully.
+                </div>
+              }
+
+              <div class="d-flex justify-content-end gap-2 mt-4">
+                <button
+                  type="button"
+                  class="btn btn-sm reset-btn font-11px"
+                  (click)="profileForm.resetForm({ fullName: fullName, email: email })"
+                >
+                  Reset
+                </button>
+                <button type="submit" class="btn btn-sm save-btn font-11px fw-500">
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Card -->
+    <div class="col-md-6">
+      <div class="card border-0 b-radius-10px shadow-sm">
+        <div class="card-body p-0">
+          <div class="px-4 py-3 border-bottom d-flex align-items-center gap-2">
+            <i class="bi bi-shield-lock label-color"></i>
+            <span class="font-12px fw-500 label-color">Change Password</span>
+          </div>
+          <div class="p-4">
+            <form #passwordForm="ngForm" (ngSubmit)="changePassword()">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="currentPassword" class="form-label font-10px label-color"
+                    >Current Password</label
+                  >
+                  <input
+                    id="currentPassword"
+                    type="password"
+                    class="form-control input-box"
+                    placeholder="Enter current password"
+                    [(ngModel)]="currentPassword"
+                    name="currentPassword"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="newPassword" class="form-label font-10px label-color"
+                    >New Password</label
+                  >
+                  <input
+                    id="newPassword"
+                    type="password"
+                    class="form-control input-box"
+                    placeholder="Enter new password"
+                    [(ngModel)]="newPassword"
+                    name="newPassword"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="confirmPassword" class="form-label font-10px label-color"
+                    >Confirm New Password</label
+                  >
+                  <input
+                    id="confirmPassword"
+                    type="password"
+                    class="form-control input-box"
+                    placeholder="Confirm new password"
+                    [(ngModel)]="confirmPassword"
+                    name="confirmPassword"
+                    required
+                  />
+                </div>
+              </div>
+
+              @if (passwordMismatch) {
+                <div
+                  class="mt-3 p-2 b-radius-10px font-10px text-danger"
+                  style="background: #fdecea"
+                >
+                  <i class="bi bi-exclamation-circle me-1"></i> Passwords do not match.
+                </div>
+              }
+              @if (passwordSaved) {
+                <div
+                  class="mt-3 p-2 b-radius-10px font-10px text-success"
+                  style="background: #e1f5ee"
+                >
+                  <i class="bi bi-check-circle me-1"></i> Password changed successfully.
+                </div>
+              }
+
+              <div class="d-flex justify-content-end gap-2 mt-4">
+                <button
+                  type="button"
+                  class="btn btn-sm reset-btn font-11px"
+                  (click)="clearPassword()"
+                >
+                  Clear
+                </button>
+                <button type="submit" class="btn btn-sm save-btn font-11px fw-500">
+                  Update Password
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

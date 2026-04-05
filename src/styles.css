@@ -1,0 +1,183 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Local Roboto Font Faces */
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto/static/Roboto-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.twix-placeholder-secondary {
+  min-height: 1em;
+  vertical-align: middle;
+  cursor: wait !important;
+  opacity: 0.5;
+  background-color: #d3d3d380 !important;
+}
+.placeholder-glow .twix-placeholder,
+.placeholder-glow .twix-placeholder-secondary {
+  animation: placeholder-glow 2s ease-in-out infinite;
+}
+.font-16px {
+  font-size: 16px;
+}
+.font-10px {
+  font-size: 10px;
+}
+.font-11px {
+  font-size: 11px;
+}
+.font-12px {
+  font-size: 12px;
+}
+.font-14px {
+  font-size: 14px;
+}
+.card-bg {
+  background: #f5f5f3;
+}
+.fw-500 {
+  font-weight: 500;
+}
+.b-radius-10px {
+  border-radius: 10px;
+}
+.twix-btn {
+  border-radius: 10px;
+}
+.save-btn,
+.save-btn:hover {
+  border-radius: 10px;
+  background: #e1f5ee;
+  border-color: #5dcaa5;
+}
+.reset-btn,
+.reset-btn:hover {
+  border-radius: 10px;
+  background: white;
+  border-color: #5dcaa5;
+}
+.add-btn,
+.add-btn:hover,
+.add-btn:active {
+  border-radius: 10px;
+  background: #212529;
+  color: white;
+  border-color: #85b7eb;
+}
+
+.top-left-radius {
+  border-top-left-radius: 10px;
+}
+.top-right-radius {
+  border-top-right-radius: 10px;
+}
+.table-headers-color {
+  color: #888780;
+}
+.bg-primary-color {
+  background-color: #212529;
+  color: white;
+}
+.input-box {
+  padding: 0px 10px;
+  font-size: 12px;
+  height: 32px;
+}
+.label-color {
+  color: #5f5e5a;
+}
+.font-20px {
+  font-size: 20px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  /* Reduce horizontal padding on small screens */
+  .px-4 {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}

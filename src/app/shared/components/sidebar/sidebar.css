@@ -1,0 +1,35 @@
+.sidebar {
+  width: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: transform 0.25s ease;
+}
+
+.nav-link {
+  text-align: center;
+  word-wrap: break-word;
+  height: 60px;
+  justify-content: center;
+}
+
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Mobile: hide sidebar off-screen by default */
+@media (max-width: 767.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+}
+
+.menu-text {
+  font-size: 10px;
+}

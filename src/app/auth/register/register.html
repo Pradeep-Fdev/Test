@@ -1,0 +1,215 @@
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="col-md-7 col-lg-5 col-xl-5">
+    <div class="card border-0 b-radius-10px shadow-sm">
+      <div class="card-body p-0">
+        <div class="px-4 py-3 border-bottom bg-primary-color">
+          <div class="font-14px fw-500 text-center">Create Account</div>
+        </div>
+        <div class="p-4">
+          <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+            <div class="row g-0">
+              <!-- Full Name -->
+              <div class="col-md-12">
+                <label for="regName" class="form-label font-10px label-color"
+                  >Full Name <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  id="regName"
+                  class="form-control input-box"
+                  [class.is-invalid]="submitted && nameField.invalid"
+                  placeholder="Enter full name"
+                  [(ngModel)]="name"
+                  name="name"
+                  #nameField="ngModel"
+                  required
+                />
+                <div class="error-msg">
+                  <span
+                    [class.visible]="submitted && nameField.errors?.['required']"
+                    class="font-10px text-danger"
+                    >Full name is required.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-12">
+                <label for="regEmail" class="form-label font-10px label-color"
+                  >Email <span class="text-danger">*</span></label
+                >
+                <input
+                  type="email"
+                  id="regEmail"
+                  class="form-control input-box"
+                  [class.is-invalid]="submitted && (emailField.invalid || !emailValid)"
+                  placeholder="Enter email address"
+                  [(ngModel)]="email"
+                  name="email"
+                  #emailField="ngModel"
+                  required
+                />
+                <div class="error-msg">
+                  <span
+                    [class.visible]="submitted && emailField.errors?.['required']"
+                    class="font-10px text-danger"
+                    >Email is required.</span
+                  >
+                  <span
+                    [class.visible]="
+                      submitted && !emailField.errors?.['required'] && email && !emailValid
+                    "
+                    class="font-10px text-danger"
+                    >Enter a valid email address.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="col-md-12">
+                <label for="regPassword" class="form-label font-10px label-color"
+                  >Password <span class="text-danger">*</span></label
+                >
+                <input
+                  type="password"
+                  id="regPassword"
+                  class="form-control input-box"
+                  [class.is-invalid]="submitted && (passwordField.invalid || !passwordValid)"
+                  placeholder="Enter password"
+                  [(ngModel)]="password"
+                  name="password"
+                  #passwordField="ngModel"
+                  required
+                />
+                <div class="error-msg">
+                  <span
+                    [class.visible]="submitted && passwordField.errors?.['required']"
+                    class="font-10px text-danger"
+                    >Password is required.</span
+                  >
+                  <span
+                    [class.visible]="
+                      submitted && !passwordField.errors?.['required'] && password && !passwordValid
+                    "
+                    class="font-10px text-danger"
+                    >Password does not meet the requirements below.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="col-md-12">
+                <label for="regConfirm" class="form-label font-10px label-color"
+                  >Confirm Password <span class="text-danger">*</span></label
+                >
+                <input
+                  type="password"
+                  id="regConfirm"
+                  class="form-control input-box"
+                  [class.is-invalid]="submitted && (confirmField.invalid || !passwordsMatch)"
+                  placeholder="Confirm password"
+                  [(ngModel)]="confirmPassword"
+                  name="confirmPassword"
+                  #confirmField="ngModel"
+                  required
+                />
+                <div class="error-msg">
+                  <span
+                    [class.visible]="submitted && confirmField.errors?.['required']"
+                    class="font-10px text-danger"
+                    >Please confirm your password.</span
+                  >
+                  <span
+                    [class.visible]="
+                      submitted &&
+                      !confirmField.errors?.['required'] &&
+                      confirmPassword &&
+                      !passwordsMatch
+                    "
+                    class="font-10px text-danger"
+                    >Passwords do not match.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Password rules hint (live) -->
+            <div class="card card-bg border-0 b-radius-10px mt-3 p-3">
+              <p class="font-10px fw-500 mb-2 label-color">Password must contain:</p>
+              <p
+                class="font-10px mb-1"
+                [class.text-success]="passwordRules.minLength"
+                [class.label-color]="!passwordRules.minLength"
+              >
+                <i
+                  class="bi"
+                  [class.bi-check-circle-fill]="passwordRules.minLength"
+                  [class.bi-dot]="!passwordRules.minLength"
+                ></i>
+                Minimum <b>8 characters</b>
+              </p>
+              <p
+                class="font-10px mb-1"
+                [class.text-success]="passwordRules.hasLower"
+                [class.label-color]="!passwordRules.hasLower"
+              >
+                <i
+                  class="bi"
+                  [class.bi-check-circle-fill]="passwordRules.hasLower"
+                  [class.bi-dot]="!passwordRules.hasLower"
+                ></i>
+                At least one <b>lowercase</b> letter (a-z)
+              </p>
+              <p
+                class="font-10px mb-1"
+                [class.text-success]="passwordRules.hasUpper"
+                [class.label-color]="!passwordRules.hasUpper"
+              >
+                <i
+                  class="bi"
+                  [class.bi-check-circle-fill]="passwordRules.hasUpper"
+                  [class.bi-dot]="!passwordRules.hasUpper"
+                ></i>
+                At least one <b>uppercase</b> letter (A-Z)
+              </p>
+              <p
+                class="font-10px mb-0"
+                [class.text-success]="passwordRules.hasNumber"
+                [class.label-color]="!passwordRules.hasNumber"
+              >
+                <i
+                  class="bi"
+                  [class.bi-check-circle-fill]="passwordRules.hasNumber"
+                  [class.bi-dot]="!passwordRules.hasNumber"
+                ></i>
+                At least one <b>number</b> (0-9)
+              </p>
+            </div>
+
+            <!-- API failure message placeholder -->
+            @if (apiError) {
+              <div class="mt-3 p-2 b-radius-10px font-10px text-danger" style="background: #fdecea">
+                <i class="bi bi-exclamation-circle me-1"></i>{{ apiError }}
+              </div>
+            }
+
+            <div class="mt-3 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-sm reset-btn font-11px" routerLink="/login">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-sm save-btn font-11px fw-500">
+                Create Account
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 text-center">
+      <p class="font-10px label-color mb-0">
+        Already have an account?
+        <a routerLink="/login" class="text-primary text-decoration-none fw-500">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>

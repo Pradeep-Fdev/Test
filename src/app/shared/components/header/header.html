@@ -1,0 +1,54 @@
+<div class="px-3 border-bottom">
+  <header class="header ps-4 pe-3 d-flex align-items-center justify-content-between bg-white">
+    <!-- Hamburger: mobile only -->
+    <button
+      class="btn btn-sm btn-link text-dark p-0 d-md-none me-2"
+      (click)="menuToggle.emit()"
+      aria-label="Toggle menu"
+    >
+      <i class="bi bi-list font-20px"></i>
+    </button>
+
+    <div class="font-14px fw-500 d-none d-md-block">Twix</div>
+    <div class="font-14px fw-500 d-md-none">Twix</div>
+
+    <div class="position-relative pe-2">
+      <button
+        class="btn btn-sm d-flex align-items-center gap-2 add-btn font-11px"
+        (click)="toggleDropdown()"
+      >
+        <i class="bi bi-person-circle"></i>
+        <span class="d-none d-sm-inline">{{ username }}</span>
+        <i class="bi bi-chevron-down" style="font-size: 10px"></i>
+      </button>
+
+      @if (dropdownOpen) {
+        <div
+          class="position-absolute end-0 mt-1 bg-white border b-radius-10px shadow-sm"
+          style="min-width: 160px; z-index: 200"
+        >
+          <ul class="list-unstyled mb-0 py-1">
+            <li>
+              <a
+                routerLink="/twix/profile"
+                class="d-flex align-items-center gap-2 px-3 py-2 font-10px label-color text-decoration-none dropdown-item-hover"
+                (click)="dropdownOpen = false"
+              >
+                <i class="bi bi-person"></i> Profile
+              </a>
+            </li>
+            <li><hr class="dropdown-divider my-1" /></li>
+            <li>
+              <button
+                class="d-flex align-items-center gap-2 px-3 py-2 font-10px label-color text-decoration-none border-0 bg-transparent w-100 dropdown-item-hover"
+                (click)="signOut()"
+              >
+                <i class="bi bi-box-arrow-right"></i> Sign Out
+              </button>
+            </li>
+          </ul>
+        </div>
+      }
+    </div>
+  </header>
+</div>

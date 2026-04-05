@@ -1,0 +1,154 @@
+<div class="px-4 py-3 border-top border-bottom">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <div class="font-14px fw-500">Daily consumption</div>
+      <div class="font-10px text-muted">Today &middot; sorted by availability</div>
+    </div>
+    <div class="d-flex align-items-center gap-2 font-10px">
+      <span class="d-flex align-items-center gap-1"
+        ><span class="status-dot bg-free"></span> Free</span
+      >
+      <span class="d-flex align-items-center gap-1"
+        ><span class="status-dot bg-busy"></span> Busy</span
+      >
+      <span class="d-flex align-items-center gap-1"
+        ><span class="status-dot bg-over"></span> Over</span
+      >
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid px-4">
+  <!-- Quick date bar -->
+  <div class="card mt-3 b-radius-10px border-0 card-bg">
+    <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between flex-wrap">
+      <div class="d-flex align-items-center gap-2 font-10px">
+        <i class="bi bi-calendar3 label-color"></i>
+        <span class="label-color">View history:</span>
+        @for (qd of quickDates; track qd.value) {
+          <button
+            class="btn btn-sm quick-date-btn font-10px"
+            [class.active]="selectedDate === qd.value"
+            (click)="selectQuickDate(qd.value)"
+          >
+            {{ qd.label }}
+          </button>
+        }
+      </div>
+      <div class="d-flex align-items-center gap-2 font-10px">
+        <span class="label-color">Custom date:</span>
+        <input
+          type="date"
+          class="form-control form-control-sm input-box"
+          style="width: 140px"
+          [(ngModel)]="selectedDate"
+          (change)="onDateChange()"
+          name="customDate"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="row mt-3 gx-3 gy-2">
+    <div class="col-6 col-md-3">
+      <div class="card text-start card-bg border-0">
+        <div class="card-body p-2 ps-3">
+          <p class="mb-1 font-10px text-dark fw-light">Total resources</p>
+          <p class="fw-bold font-16px mb-0">{{ totalResources }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-start card-bg border-0">
+        <div class="card-body p-2 ps-3">
+          <p class="mb-1 font-10px text-dark fw-light">Fully free</p>
+          <p class="fw-bold font-16px mb-0 text-free">{{ fullyFree }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-start card-bg border-0">
+        <div class="card-body p-2 ps-3">
+          <p class="mb-1 font-10px text-dark fw-light">Partially occupied</p>
+          <p class="fw-bold font-16px mb-0 text-busy">{{ partiallyOccupied }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-start card-bg border-0">
+        <div class="card-body p-2 ps-3">
+          <p class="mb-1 font-10px text-dark fw-light">Over-allocated</p>
+          <p class="fw-bold font-16px mb-0 text-over">{{ overAllocated }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resource table -->
+  <div class="card mt-3 b-radius-10px">
+    <div class="card-body p-0">
+      <div class="table-responsive b-radius-10px">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light font-10px">
+            <tr>
+              <th class="top-left-radius table-headers-color">Resource</th>
+              <th class="table-headers-color">Department</th>
+              <th class="table-headers-color text-center">Cap (h/day)</th>
+              <th class="table-headers-color text-center">Allocated</th>
+              <th class="table-headers-color text-center">Available</th>
+              <th class="top-right-radius table-headers-color">Occupancy</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (resources.length === 0) {
+              <tr>
+                <td colspan="6" class="text-center font-10px text-muted py-3">
+                  No resource data for this date.
+                </td>
+              </tr>
+            }
+            @for (r of resources; track r.name) {
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <span
+                      class="avatar-circle font-10px"
+                      [style.background-color]="avatarColor(r.name)"
+                    >
+                      {{ initials(r.name) }}
+                    </span>
+                    <span>{{ r.name }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge dept-badge">{{ r.department }}</span>
+                </td>
+                <td class="text-center">{{ r.capacityPerDay }}h</td>
+                <td class="text-center" [style.color]="r.allocated > 0 ? '#f4a261' : '#3aaf85'">
+                  {{ r.allocated }}h
+                </td>
+                <td class="text-center text-free">{{ available(r) }}h</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress flex-grow-1" style="height: 6px">
+                      <div
+                        class="progress-bar"
+                        role="progressbar"
+                        [style.width.%]="occupancy(r)"
+                        [style.background-color]="statusColor(r)"
+                      ></div>
+                    </div>
+                    <span class="font-10px" [style.color]="statusColor(r)">
+                      {{ occupancy(r) }}%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
